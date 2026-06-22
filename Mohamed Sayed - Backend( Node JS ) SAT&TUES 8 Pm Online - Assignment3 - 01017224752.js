@@ -1,64 +1,63 @@
-git branch -M mainconst path = require('node:path')
 const { createWriteStream ,createReadStream , readFileSync , writeFileSync } = require('node:fs')
 const { pipeline } = require('node:stream/promises')
 
 
-// // 1. Use a readable stream to read a file in chunks and log each chunk.
-// const filePath = path.join(__dirname, 'big.txt')
-// const readStream = createReadStream(filePath, {encoding:'utf-8' , highWaterMark: 80})
+// 1. Use a readable stream to read a file in chunks and log each chunk.
+const filePath = path.join(__dirname, 'big.txt')
+const readStream = createReadStream(filePath, {encoding:'utf-8' , highWaterMark: 80})
 
-// readStream.on('data', (chunk) => {
-//   console.log(chunk);
-// }); 
+readStream.on('data', (chunk) => {
+  console.log(chunk);
+}); 
 
-// readStream.on('end', () => {
-//   console.log('File copied using streams.');
-// });
+readStream.on('end', () => {
+  console.log('File copied using streams.');
+});
 
-// readStream.on('error', (err) => {
-//   console.error('Error reading file:', err);
-// });
-
-
-
-
-// // 2. Use readable and writable streams to copy content from one file to another.
-// function copyFile(source, destination) {
-//     const readStream = createReadStream(source, {encoding:'utf-8'})
-//     const writeStream = createWriteStream(destination, {encoding:'utf-8'})
-//     readStream.pipe(writeStream)
-
-//     writeStream.on('end', () => {
-//         console.log('File copied successfully.');
-//     })
-
-//     readStream.on('error', (err) => {
-//         console.error('Error reading source file:', err);
-//     })
-
-//     writeStream.on('error', (err) => {
-//         console.error('Error writing to dest file:', err);
-//     })
-// }
-
-// copyFile(path.join(__dirname, 'big.txt'), path.join(__dirname, 'test_copy.txt'))
+readStream.on('error', (err) => {
+  console.error('Error reading file:', err);
+});
 
 
 
-// // 3. Create a pipeline that reads a file, compresses it, and writes it to another file.
-// async function pipFiles(source, destination) {
-//     const readStream = createReadStream(source, {encoding:'utf-8'})
-//     const writeStream = createWriteStream(destination, {encoding:'utf-8'})
 
-//     await pipeline(
-//         createReadStream(source, {encoding:'utf-8'}),
-//         createWriteStream(destination, {encoding:'utf-8'})
-//     )
-//     console.log('Pipeline completed successfully.');
+// 2. Use readable and writable streams to copy content from one file to another.
+function copyFile(source, destination) {
+    const readStream = createReadStream(source, {encoding:'utf-8'})
+    const writeStream = createWriteStream(destination, {encoding:'utf-8'})
+    readStream.pipe(writeStream)
 
-// }
+    writeStream.on('end', () => {
+        console.log('File copied successfully.');
+    })
 
-// pipFiles(path.join(__dirname, 'big.txt'), path.join(__dirname, 'pipeline.txt'))
+    readStream.on('error', (err) => {
+        console.error('Error reading source file:', err);
+    })
+
+    writeStream.on('error', (err) => {
+        console.error('Error writing to dest file:', err);
+    })
+}
+
+copyFile(path.join(__dirname, 'big.txt'), path.join(__dirname, 'test_copy.txt'))
+
+
+
+// 3. Create a pipeline that reads a file, compresses it, and writes it to another file.
+async function pipFiles(source, destination) {
+    const readStream = createReadStream(source, {encoding:'utf-8'})
+    const writeStream = createWriteStream(destination, {encoding:'utf-8'})
+
+    await pipeline(
+        createReadStream(source, {encoding:'utf-8'}),
+        createWriteStream(destination, {encoding:'utf-8'})
+    )
+    console.log('Pipeline completed successfully.');
+
+}
+
+pipFiles(path.join(__dirname, 'big.txt'), path.join(__dirname, 'pipeline.txt'))
 
 
 
